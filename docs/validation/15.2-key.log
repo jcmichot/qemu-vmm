@@ -1,0 +1,53 @@
+FreeBSD  15.2-RELEASE FreeBSD 15.2-RELEASE releng/15.2-n286809-188a89823921 GENERIC amd64
+SHA256 (/boot/kernel/vmm.ko) = 32347bfc5ef54892ac5974a6390807e0cf6e4c5cc445d320d81e39a9b8454aa3
+Id Refs Address                Size Name
+ 1    9 [address]  215df70 kernel
+ 2    1 [address]   3851a8 vmm.ko
+hw.vmm.maxcpu: 2
+ugen0.1: <XHCI root HUB (0x1b36)> at usbus0, cfg=0 md=HOST spd=SUPER (5.0Gbps) pwr=SAVE (0mA)
+ugen0.2: <QEMU USB Keyboard QEMU> at usbus0, cfg=0 md=HOST spd=HIGH (480Mbps) pwr=ON (100mA)
+ugen0.3: <QEMU USB Mouse QEMU> at usbus0, cfg=0 md=HOST spd=HIGH (480Mbps) pwr=ON (100mA)
+/build/qemu-system-x86_64:
+	libvmmapi.so.7 => /usr/lib/libvmmapi.so.7
+	libpixman-1.so.0 => /usr/local/lib/libpixman-1.so.0
+	libz.so.6 => /lib/libz.so.6
+	libfdt.so.1 => /usr/local/lib/libfdt.so.1
+	libusb.so.3 => /usr/lib/libusb.so.3
+	libutil.so.10 => /lib/libutil.so.10
+	libm.so.5 => /lib/libm.so.5
+	libglib-2.0.so.0 => /usr/local/lib/libglib-2.0.so.0
+	libthr.so.3 => /lib/libthr.so.3
+	libc.so.7 => /lib/libc.so.7
+	libiconv.so.2 => /usr/local/lib/libiconv.so.2
+	libintl.so.8 => /usr/local/lib/libintl.so.8
+	libpcre2-8.so.0 => /usr/local/lib/libpcre2-8.so.0
+	libsys.so.7 => /lib/libsys.so.7
+	[vdso]
+ugen0.2: <QEMU USB Keyboard QEMU> at usbus0, cfg=0 md=HOST spd=HIGH (480Mbps) pwr=ON (100mA)
+ugen0.3: <QEMU USB Mouse QEMU> at usbus0, cfg=0 md=HOST spd=HIGH (480Mbps) pwr=ON (100mA)
+USB_LAB_START
+qemu-system-x86_64: -accel bhyve: info: VMM topology sockets=1 cores=1 threads=1 max=2
+qemu-system-x86_64: -accel bhyve: info: FreeBSD VMM guest qemu-vmm-39
+qemu-system-x86_64: info: VMM vCPU 0: unrestricted guest, HALT_EXIT=1
+usbhid0: at uhub0, port 5, addr 1 (disconnected)
+hkbd0: detached
+hidbus0: detached
+usbhid0: detached
+usbhid1: at uhub0, port 6, addr 2 (disconnected)
+hidbus1: detached
+usbhid1: detached
+bhyve: guest-shutdown
+WK
+WARNING - Unable to allocate resource at wrmsr_smp:35!
+WARNING - Unable to allocate resource at wrmsr_smp:35!
+WARNING - Unable to allocate resource at wrmsr_smp:35!
+PCI: XHCI at 00:03.0 (mmio 0xfebf4000)
+XHCI init: regs @ 0xfebf4000, 8 ports, 64 slots, 32 byte contexts
+XHCI    protocol USB  2.00, 4 ports (offset 5), def 0
+XHCI    protocol USB  3.00, 4 ports (offset 1), def 0
+XHCI port #5: 0x00220e03, powered, enabled, pls 0, speed 3 [High]
+XHCI port #6: 0x00220e03, powered, enabled, pls 0, speed 3 [High]
+USB keyboard initialized
+USB mouse initialized
+USB_KEY_OK
+SHA256 (/boot/kernel/vmm.ko) = 32347bfc5ef54892ac5974a6390807e0cf6e4c5cc445d320d81e39a9b8454aa3

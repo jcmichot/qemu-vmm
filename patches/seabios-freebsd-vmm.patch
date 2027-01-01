@@ -1,0 +1,27 @@
+--- a/src/hw/timer.c
++++ b/src/hw/timer.c
+@@ -277,7 +277,7 @@
+         return;
+     // timer0: binary count, 16bit count, mode 2
+     outb(PM_SEL_TIMER0|PM_ACCESS_WORD|PM_MODE2|PM_CNT_BINARY, PORT_PIT_MODE);
+-    // maximum count of 0000H = 18.2Hz
+-    outb(0x0, PORT_PIT_COUNTER0);
+-    outb(0x0, PORT_PIT_COUNTER0);
++    // Explicit nonzero divisor for FreeBSD VMM (approximately 18.2 Hz)
++    outb(0xff, PORT_PIT_COUNTER0);
++    outb(0xff, PORT_PIT_COUNTER0);
+ }
+--- a/src/fw/smp.c
++++ b/src/fw/smp.c
+@@ -91,6 +91,11 @@
+     dprintf(DEBUG_HDL_smp, "handle_smp: apic_id=0x%x\n", apic_id);
+ 
+     smp_write_msrs();
++    /* Keep legacy INTR on the BSP while APs wait for the OS. */
++    if (MaxCountCPUs < 256) {
++        writel(APIC_LINT0, readl(APIC_LINT0) | (1U << 16));
++        writel(APIC_SVR, readl(APIC_SVR) | APIC_ENABLED);
++    }
+ 
+     CountCPUs++;
+ }

@@ -1,0 +1,67 @@
+FreeBSD 15.2 AMD64 -O2 cross-build and nested SVM/TCG validation
+QEMU 11.1.4; stock VMM; no optional kernel module.
+Cross-build output (last line):
+[1651/1651] Linking target qemu-system-x86_64
+
+FreeBSD 15.2-RELEASE releng/15.2-n286809-188a89823921 GENERIC amd64
+SHA256 (/boot/kernel/vmm.ko) = 32347bfc5ef54892ac5974a6390807e0cf6e4c5cc445d320d81e39a9b8454aa3
+fdc0: <floppy drive controller (FDE)> port 0x3f2-0x3f5,0x3f7 irq 6 drq 2 on acpi0
+fdc0: does not respond
+device_attach: fdc0 attach returned 6
+hw.vmm.maxcpu: 2
+LOADED
+QEMU emulator version 11.1.4
+Copyright (c) 2003-2026 Fabrice Bellard and the QEMU Project developers
+QEMU emulator version 11.1.4
+bhyve
+name "virtio-net-pci", bus PCI, alias "virtio-net"
+name "virtio-net-pci-non-transitional", bus PCI
+name "virtio-net-pci-transitional", bus PCI
+  strict-match=<bool>    - on/off (default: off)
+name "qemu-xhci", bus PCI
+name "vmm-gpu", bus PCI
+SMOKE_RESULT=0
+Waiting for serial AB and guest shutdown, timeout 60 seconds
+qemu: -accel bhyve: info: VMM topology sockets=1 cores=1 threads=1 max=2
+qemu: -accel bhyve: info: FreeBSD VMM guest qemu-vmm-48
+qemu: info: VMM vCPU 0: unrestricted guest, HALT_EXIT=1
+qemu: info: VMM topology sockets=1 cores=1 threads=1 max=2
+qemu: info: VMM vCPU 0: unrestricted guest, HALT_EXIT=1
+qemu: info: VMM internal reset completed pid=48
+qemu: info: VMM topology sockets=1 cores=1 threads=1 max=2
+qemu: info: VMM vCPU 0: unrestricted guest, HALT_EXIT=1
+qemu: info: VMM internal reset completed pid=48
+bhyve: guest-shutdown
+PASS reset
+RESET1_RESULT=0
+Waiting for serial AB and guest shutdown, timeout 60 seconds
+qemu: -accel bhyve: info: VMM topology sockets=1 cores=2 threads=1 max=2
+qemu: -accel bhyve: info: FreeBSD VMM guest qemu-vmm-62
+qemu: info: VMM vCPU 0: unrestricted guest, HALT_EXIT=1
+qemu: info: VMM vCPU 1: unrestricted guest, HALT_EXIT=1
+qemu: info: VMM AP 1 INIT, waiting for SIPI
+qemu: info: VMM AP 1 started at 0x10000
+qemu: info: VMM topology sockets=1 cores=2 threads=1 max=2
+qemu: info: VMM vCPU 0: unrestricted guest, HALT_EXIT=1
+qemu: info: VMM vCPU 1: unrestricted guest, HALT_EXIT=1
+qemu: info: VMM internal reset completed pid=62
+qemu: info: VMM topology sockets=1 cores=2 threads=1 max=2
+qemu: info: VMM vCPU 0: unrestricted guest, HALT_EXIT=1
+qemu: info: VMM vCPU 1: unrestricted guest, HALT_EXIT=1
+qemu: info: VMM internal reset completed pid=62
+qemu: info: VMM AP 1 INIT, waiting for SIPI
+qemu: info: VMM AP 1 started at 0x10000
+bhyve: guest-shutdown
+PASS reset
+RESET2_RESULT=0
+VM started (PID 75); logs: /tmp/qvm-vxka8t2d/test
+running (PID 75)
+running (PID 75)
+running (PID 75)
+PASS: Ctrl-C received by guest; two detach/reconnect cycles; VM stays running.
+Forced power-off requested; guest data can be lost.
+VM stopped
+stopped (PID -)
+PASS: explicit forced shutdown and separate persistent serial log.
+MANAGER_RESULT=0
+SHA256 (/boot/kernel/vmm.ko) = 32347bfc5ef54892ac5974a6390807e0cf6e4c5cc445d320d81e39a9b8454aa3

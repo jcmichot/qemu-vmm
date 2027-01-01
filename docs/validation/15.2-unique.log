@@ -1,0 +1,24 @@
+FreeBSD  15.2-RELEASE FreeBSD 15.2-RELEASE releng/15.2-n286809-188a89823921 GENERIC amd64
+SHA256 (/boot/kernel/vmm.ko) = 32347bfc5ef54892ac5974a6390807e0cf6e4c5cc445d320d81e39a9b8454aa3
+ugen0.1: <XHCI root HUB (0x1b36)> at usbus0, cfg=0 md=HOST spd=SUPER (5.0Gbps) pwr=SAVE (0mA)
+ugen0.2: <QEMU USB Keyboard QEMU> at usbus0, cfg=0 md=HOST spd=HIGH (480Mbps) pwr=ON (100mA)
+qemu-system-x86_64: -device usb-host,id=hostusb1,bus=xhci.0,strict-match=on,vendorid=0x1050,productid=0x0407,hostbus=0,hostaddr=2: No matching non-hub USB device 1050:0407
+WRONG_ID_OK
+qemu-system-x86_64: -accel bhyve: info: VMM topology sockets=1 cores=1 threads=1 max=2
+qemu-system-x86_64: -accel bhyve: info: FreeBSD VMM guest qemu-vmm-40
+qemu-system-x86_64: info: VMM vCPU 0: unrestricted guest, HALT_EXIT=1
+usbhid0: at uhub0, port 5, addr 1 (disconnected)
+hkbd0: detached
+hidbus0: detached
+usbhid0: detached
+qemu-system-x86_64: info: VMM topology sockets=1 cores=1 threads=1 max=2
+qemu-system-x86_64: info: VMM vCPU 0: unrestricted guest, HALT_EXIT=1
+qemu-system-x86_64: info: VMM internal reset completed pid=40
+qemu-system-x86_64: info: VMM topology sockets=1 cores=1 threads=1 max=2
+qemu-system-x86_64: info: VMM vCPU 0: unrestricted guest, HALT_EXIT=1
+qemu-system-x86_64: info: VMM internal reset completed pid=40
+bhyve: guest-shutdown
+USB_RC=0
+AB
+UNIQUE_ID_OK
+SHA256 (/boot/kernel/vmm.ko) = 32347bfc5ef54892ac5974a6390807e0cf6e4c5cc445d320d81e39a9b8454aa3
